@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maria Alina Photography — Redesign-Skizze</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-2:#f7f5f2;
+    --ink:#2b2622;
+    --muted:#8a8178;
+    --line:#ece8e2;
+    --accent:#a8836a;
+    --accent-dark:#8a6a52;
+    --white:#ffffff;
+    --shadow:0 18px 60px rgba(60,46,33,.14);
+    --serif:'Space Grotesk','Inter',sans-serif;
+    --sans:'Inter',-apple-system,Segoe UI,sans-serif;
+    --hero-img:url('https://maria-alina-photography.ch/wp-content/uploads/2025/11/DSC_2175-1024x681.jpg');
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding-left:28px;padding-right:28px}
+  .eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:-.02em}
+  .serif-xl{font-size:clamp(40px,6.2vw,82px);letter-spacing:-.03em;line-height:.98}
+  .serif-l{font-size:clamp(30px,4vw,48px);letter-spacing:-.02em}
+  .serif-m{font-size:clamp(22px,2.6vw,30px)}
+  .lead{font-size:18px;color:var(--muted);font-weight:300}
+  .btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:16px 28px;border-radius:2px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;transition:.25s}
+  .btn:hover{background:var(--accent-dark);border-color:var(--accent-dark);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+  .btn.small{padding:12px 20px;font-size:11px}
+  /* text-link CTA (swiss) */
+  .tlink{display:inline-flex;align-items:center;gap:.5em;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:4px;cursor:pointer;transition:.2s}
+  .tlink:hover{color:var(--accent);border-color:var(--accent);gap:.9em}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{font-family:var(--serif);font-size:22px;letter-spacing:.04em}
+  .logo span{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+  .nav-links{display:flex;gap:30px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{display:flex;align-items:center;gap:18px}
+  @media(max-width:900px){.nav-links{display:none}}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;min-height:calc(100vh - 74px);display:flex;align-items:flex-end;padding:0 0 60px;background-color:#cabfae}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center 18%;opacity:0;transition:opacity 1.6s ease;will-change:opacity}
+  .hero-slide.active{opacity:1}
+  .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(28,24,20,.18),rgba(28,24,20,.62))}
+  .hero-copy{width:100%;color:#fff;position:relative;z-index:2;text-align:left}
+  .hero-copy .eyebrow{color:#fff;margin-bottom:20px;display:block;opacity:.9}
+  .hero-copy h1{margin-bottom:24px;color:#fff;max-width:16ch;text-transform:none}
+  .hero-copy .sub{font-size:clamp(17px,1.9vw,23px);color:rgba(255,255,255,.92);margin-bottom:26px;font-weight:300;max-width:560px}
+  .hero-copy p{max-width:500px;margin:0 0 34px;color:rgba(255,255,255,.82)}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.65)}
+  .hero .btn.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+  .hero-premium{display:inline-flex;align-items:center;gap:.45em;margin-top:18px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.04em;color:#f0d3b6;border-bottom:1px solid rgba(240,211,182,.5);padding-bottom:3px;width:fit-content;transition:.2s}
+  .hero-premium:hover{color:#fff;border-color:#fff;gap:.75em}
+  .hero-scroll{position:absolute;bottom:26px;right:28px;color:rgba(255,255,255,.8);font-size:11px;letter-spacing:.25em;text-transform:uppercase;z-index:2}
+  @media(max-width:820px){.hero{min-height:calc(100vh - 64px);padding-bottom:42px}}
+
+  section{padding:90px 0}
+  .section-head{text-align:left;max-width:900px;margin:0 0 52px;padding-top:22px;border-top:1px solid var(--ink)}
+  .section-head .eyebrow{margin-bottom:20px;display:block}
+  .section-head p{margin-top:20px;max-width:560px}
+
+  /* ABOUT */
+  .about{background:var(--bg-2)}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+  .about-grid img{border-radius:6px;box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;width:100%}
+  .about-copy h2{margin:14px 0 22px}
+  .about-copy p{margin-bottom:18px;color:var(--muted)}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .gallery a{position:relative;overflow:hidden;border-radius:6px;display:block}
+  .gallery img{width:100%;aspect-ratio:2/3;object-fit:cover;transition:.6s}
+  .gallery a:hover img{transform:scale(1.05)}
+  @media(max-width:700px){.gallery{grid-template-columns:1fr 1fr}}
+  .portfolio-cta{text-align:center;margin-top:40px}
+  .portfolio-cta .btn{cursor:default}
+  .cta-note{margin-top:14px;font-size:12px;letter-spacing:.04em;color:var(--muted);font-style:italic}
+
+  /* OFFERS — swiss index list */
+  .offers{background:var(--bg)}
+  .offer-list{border-top:1px solid var(--ink)}
+  .offer-row{display:grid;grid-template-columns:70px 1fr auto 30px;align-items:center;gap:26px;padding:28px 6px;border-bottom:1px solid var(--line);cursor:pointer;transition:padding .25s,background .25s;position:relative}
+  .offer-row:hover{background:#fff;padding-left:18px}
+  .offer-row .o-num{font-size:14px;color:var(--accent);font-weight:600;letter-spacing:.04em}
+  .offer-row .o-name{font-family:var(--serif);font-size:clamp(20px,2.3vw,30px);font-weight:500;letter-spacing:-.02em;line-height:1.05;transition:color .25s}
+  .offer-row:hover .o-name{color:var(--accent-dark)}
+  .offer-row .o-cat{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+  .offer-row .o-price{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-dark);white-space:nowrap;font-weight:500}
+  .offer-row .o-arrow{font-size:22px;color:var(--ink);transition:.25s;justify-self:end}
+  .offer-row:hover .o-arrow{transform:translateX(6px);color:var(--accent)}
+  .offer-preview{position:fixed;top:0;left:0;width:230px;height:300px;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.94) rotate(-3deg);transition:opacity .28s,transform .28s;border-radius:3px;overflow:hidden;box-shadow:var(--shadow)}
+  .offer-preview img{width:100%;height:100%;object-fit:cover}
+  .offer-preview.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+  .o-thumb{display:none}
+  @media(max-width:760px){
+    .offer-row{grid-template-columns:48px 1fr 24px;gap:14px;padding:18px 4px}
+    .offer-row .o-num{display:none}
+    .offer-row .o-thumb{display:block;width:48px;height:60px;object-fit:cover;border-radius:3px}
+    .offer-row .o-price{display:none}
+    .offer-preview{display:none}
+  }
+
+  /* QUOTE */
+  .quote{text-align:left;border-top:1px solid var(--ink);padding-top:40px}
+  .quote blockquote{font-family:var(--serif);font-weight:400;font-size:clamp(23px,3vw,38px);line-height:1.2;letter-spacing:-.015em;max-width:960px;margin:0 0 26px;color:var(--ink)}
+  .quote .who{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .stars{color:var(--accent);font-size:18px;letter-spacing:.3em;margin-bottom:26px}
+
+  /* BOUDOIR */
+  .boudoir{background:var(--bg-2)}
+  .boudoir-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .boudoir-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .boudoir-imgs img{border-radius:6px;aspect-ratio:2/3;object-fit:cover;width:100%;box-shadow:var(--shadow)}
+  .boudoir-imgs img:first-child{margin-top:30px}
+  .boudoir-copy h2{margin:14px 0 20px}
+  .boudoir-copy p{color:var(--muted);margin-bottom:18px}
+  @media(max-width:820px){.boudoir-grid{grid-template-columns:1fr}}
+  .boudoir-exp{max-width:820px;margin:72px 0 0;padding-top:30px;border-top:1px solid var(--ink)}
+  .boudoir-exp h3{margin-bottom:16px}
+  .boudoir-exp p{color:var(--muted)}
+  .reasons{margin-top:72px}
+  .reasons-head{margin-bottom:30px}
+  .reasons-head .eyebrow{display:block;margin-bottom:12px}
+  .reasons-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 48px}
+  .reason{display:flex;gap:16px;align-items:flex-start;border-top:1px solid var(--ink);padding-top:18px}
+  .reason .r-num{font-size:13px;color:var(--accent);font-weight:600;flex:none;width:26px;padding-top:3px}
+  .reason h4{font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:-.01em;margin-bottom:7px;color:var(--ink)}
+  .reason p{font-size:14px;color:var(--muted);line-height:1.6}
+  @media(max-width:680px){.reasons-grid{grid-template-columns:1fr}}
+
+  /* ABOUT extras: values, philosophy, fun facts */
+  .values{margin-top:64px;padding-top:28px;border-top:1px solid var(--ink)}
+  .values .eyebrow{display:block;margin-bottom:18px}
+  .values-list{display:flex;flex-wrap:wrap;gap:6px 0}
+  .values-list span{font-family:var(--sans);font-size:14px;font-weight:400;letter-spacing:.02em;color:var(--muted)}
+  .values-list span::after{content:'·';color:var(--accent);margin:0 11px;opacity:.7}
+  .values-list span:last-child::after{content:''}
+  .philosophy{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:54px}
+  .phil .pn{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:8px;display:block}
+  .phil h4{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:10px;letter-spacing:-.01em}
+  .phil p{font-size:14px;color:var(--muted);line-height:1.6}
+  @media(max-width:760px){.philosophy{grid-template-columns:1fr;gap:26px}}
+  .funfacts{margin-top:54px}
+  .funfacts .eyebrow{display:block;margin-bottom:18px}
+  .ff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .ff{border-top:1px solid var(--line);padding-top:14px}
+  .ff .ff-l{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .ff .ff-v{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink);line-height:1.3}
+  @media(max-width:760px){.ff-grid{grid-template-columns:1fr 1fr}}
+
+  /* EXTRAS + RUNDFLUG */
+  .extras-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;border-top:1px solid var(--ink)}
+  .extra{display:flex;gap:16px;align-items:flex-start;border-bottom:1px solid var(--line);padding:20px 0}
+  .extra .ex-ic{color:var(--accent);font-size:18px;flex:none;line-height:1.4}
+  .extra h4{font-family:var(--serif);font-size:19px;font-weight:500;margin-bottom:4px}
+  .extra p{font-size:14px;color:var(--muted);line-height:1.6}
+  @media(max-width:680px){.extras-grid{grid-template-columns:1fr}}
+  .premium{position:relative;margin-top:58px;border-radius:12px;overflow:hidden;color:#fff;min-height:440px;display:flex;align-items:flex-end;box-shadow:var(--shadow)}
+  .premium-bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;z-index:0;transition:transform 8s ease}
+  .premium:hover .premium-bg{transform:scale(1.05)}
+  .premium::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(24,20,17,.9) 0%,rgba(24,20,17,.6) 50%,rgba(24,20,17,.2) 100%);z-index:1}
+  .premium-inner{position:relative;z-index:2;padding:50px;max-width:640px}
+  .premium .eyebrow{color:#f0d3b6;display:inline-block;margin-bottom:18px;border:1px solid rgba(255,255,255,.4);padding:7px 14px;border-radius:30px;letter-spacing:.18em}
+  .premium h3{color:#fff;font-size:clamp(30px,4.4vw,50px);margin-bottom:16px;letter-spacing:-.03em;line-height:1}
+  .premium p{color:rgba(255,255,255,.9);font-size:15.5px;line-height:1.7;margin-bottom:28px;max-width:540px}
+  .premium .btn{background:#fff;color:var(--ink);border-color:#fff}
+  .premium .btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  @media(max-width:760px){.premium{min-height:380px}.premium-inner{padding:32px}}
+
+  /* STORIES / BLOG teaser */
+  .stories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .story{display:block;border-radius:6px;overflow:hidden;position:relative}
+  .story img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:.6s}
+  .story:hover img{transform:scale(1.05)}
+  .story .st-cap{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(28,24,20,.82))}
+  .story .st-cap .st-k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f0e4d6}
+  .story .st-cap .st-t{font-family:var(--serif);font-size:21px;font-weight:500;margin-top:4px;color:#fff;letter-spacing:-.01em}
+  @media(max-width:700px){.stories-grid{grid-template-columns:1fr}}
+
+  /* scarcity note */
+  .scarcity{font-size:12px;letter-spacing:.03em;color:var(--muted);margin-top:16px}
+  .hero .scarcity{color:rgba(255,255,255,.82);margin-top:18px}
+  .cta-band .scarcity{color:rgba(255,255,255,.85)}
+
+  /* FÜR PAARE */
+  .paare{background:var(--bg-2)}
+  .testi{margin-top:64px;padding-top:36px;border-top:1px solid var(--ink)}
+  .testi .stars{margin-bottom:18px}
+  .testi blockquote{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.7vw,31px);line-height:1.3;letter-spacing:-.012em;max-width:940px;color:var(--ink);margin-bottom:18px}
+  .testi .who{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+  /* CTA BAND */
+  .cta-band{background:var(--accent);color:#fff;text-align:center;border-radius:0}
+  .cta-band h2{color:#fff;margin-bottom:18px}
+  .cta-band p{color:rgba(255,255,255,.85);max-width:520px;margin:0 auto 30px}
+  .cta-band .btn{background:#fff;color:var(--accent-dark);border-color:#fff}
+  .cta-band .btn:hover{background:var(--bg);border-color:var(--bg)}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#d8cdbf;padding:70px 0 34px;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:46px}
+  footer h4{font-family:var(--serif);color:#fff;font-size:24px;margin-bottom:14px}
+  footer .logo-f{font-family:var(--serif);font-size:24px;color:#fff;margin-bottom:10px}
+  footer a:hover{color:#fff}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.13);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#9a8e7e}
+  .socials{display:flex;gap:16px;margin-top:14px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+
+  .demo-flag{position:fixed;bottom:14px;left:14px;z-index:30;background:rgba(43,38,34,.82);color:#f6efe4;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:40px;backdrop-filter:blur(6px)}
+
+  /* REVIEWS */
+  .lead-review{font-family:var(--serif);font-weight:400;font-size:clamp(21px,2.6vw,32px);line-height:1.28;letter-spacing:-.01em;max-width:980px;margin:0 0 48px;color:var(--ink)}
+  .lead-review .stars{margin-bottom:18px}
+  .lead-review .who{display:block;margin-top:18px;font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .review-card{border:1px dashed var(--line);border-radius:8px;padding:24px;background:var(--bg-2);position:relative}
+  .rc-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .rc-top .g{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;color:#4285F4;font-size:18px}
+  .rc-name{font-size:14px;font-weight:600;color:var(--ink)}
+  .stars.sm{font-size:13px;letter-spacing:.18em}
+  .rc-text{font-size:14px;color:var(--muted);line-height:1.6}
+  .rc-tag{position:absolute;top:14px;right:14px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);border-radius:20px;padding:3px 8px}
+  @media(max-width:820px){.review-grid{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq-list{border-top:1px solid var(--ink)}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 4px;font-family:var(--serif);font-size:clamp(18px,2vw,24px);font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item .fi-icon{flex:none;font-family:var(--sans);font-weight:400;color:var(--accent);font-size:24px;transition:transform .25s}
+  .faq-item[open] .fi-icon{transform:rotate(45deg)}
+  .faq-item .faq-a{padding:0 4px 26px;max-width:760px;color:var(--muted);font-size:15px;line-height:1.7}
+  .faq-item summary:hover{color:var(--accent-dark)}
+
+  /* CTA band secondary */
+  .cta-alt{margin-top:18px}
+  .cta-alt-link{cursor:pointer;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.92);border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:3px;transition:.2s}
+  .cta-alt-link:hover{color:#fff;border-color:#fff}
+
+  /* chooser price + consult */
+  .choose .opt .op{font-size:12px;color:var(--accent-dark);font-weight:600;letter-spacing:.04em;margin-top:2px}
+  .choose .opt.consult{grid-column:1/-1;background:#f7efe6;border-color:var(--accent)}
+  .choose .opt.consult small{color:var(--accent-dark);font-weight:600}
+
+  /* SCROLL REVEAL */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ===== BOOKING OVERLAY ===== */
+  .overlay{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;background:rgba(43,38,34,.55);backdrop-filter:blur(4px);overflow-y:auto;padding:40px 16px}
+  .overlay.open{display:flex}
+  /* neutral sans-serif typography inside the booking overlay */
+  .overlay{font-family:'Inter',var(--sans)}
+  .modal-top .t,.modal h3,.confirm h3,.choose .opt .on,.cal-head .mon{font-family:'Inter',var(--sans);letter-spacing:-0.01em;font-weight:600}
+  .modal{background:var(--bg);width:100%;max-width:720px;border-radius:12px;box-shadow:var(--shadow);overflow:hidden;margin:auto;animation:rise .4s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .modal-top{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;border-bottom:1px solid var(--line)}
+  .modal-top .t{font-family:var(--serif);font-size:22px}
+  .modal-close{background:none;border:none;font-size:26px;color:var(--muted);cursor:pointer;line-height:1}
+  .modal-close:hover{color:var(--ink)}
+  .steps{display:flex;gap:8px;padding:18px 28px 0}
+  .steps .s{flex:1;height:4px;border-radius:4px;background:var(--line);transition:.3s}
+  .steps .s.active{background:var(--accent)}
+  .steps .s.done{background:var(--accent-dark)}
+  .step-label{padding:14px 28px 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .modal-body{padding:16px 28px 30px;min-height:280px}
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .panel h3{font-size:28px;margin-bottom:6px}
+  .panel .hint{color:var(--muted);font-size:14px;margin-bottom:22px}
+
+  /* offer chooser */
+  .choose{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .choose .opt{border:1px solid var(--line);background:var(--white);border-radius:8px;padding:16px 18px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;gap:4px}
+  .choose .opt:hover{border-color:var(--accent)}
+  .choose .opt.sel{border-color:var(--accent);background:#f7efe6;box-shadow:0 0 0 1px var(--accent) inset}
+  .choose .opt .on{font-family:var(--serif);font-size:20px}
+  .choose .opt small{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+  @media(max-width:560px){.choose{grid-template-columns:1fr}}
+
+  /* calendar */
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .cal-head button{background:var(--white);border:1px solid var(--line);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--ink)}
+  .cal-head button:hover{border-color:var(--accent);color:var(--accent)}
+  .cal-head .mon{font-family:var(--serif);font-size:22px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cal-grid .dow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;padding:6px 0}
+  .cal-grid .day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid transparent;cursor:pointer;font-size:15px;transition:.15s}
+  .cal-grid .day:hover:not(.off){background:#f1e7da;border-color:var(--accent)}
+  .cal-grid .day.off{color:#cfc6ba;cursor:default}
+  .cal-grid .day.sel{background:var(--accent);color:#fff}
+  .cal-grid .empty{aspect-ratio:1}
+
+  /* times */
+  .times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .times button{padding:14px;border:1px solid var(--line);background:var(--white);border-radius:8px;cursor:pointer;font-family:var(--sans);font-size:15px;transition:.15s}
+  .times button:hover{border-color:var(--accent)}
+  .times button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+  @media(max-width:560px){.times{grid-template-columns:1fr 1fr}}
+
+  /* form */
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .field input,.field textarea{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:8px;background:var(--white);font-family:var(--sans);font-size:15px;color:var(--ink)}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+  .field.err input,.field.err textarea{border-color:#c0654f}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg-btn{flex:1;min-width:96px;padding:12px 10px;border:1px solid var(--line);background:var(--white);border-radius:8px;cursor:pointer;font-family:var(--sans);font-size:14px;color:var(--ink);transition:.15s}
+  .seg-btn:hover{border-color:var(--accent)}
+  .seg-btn.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .summary{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:20px;font-size:14px}
+  .summary div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .summary div:last-child{border:none}
+  .summary span:first-child{color:var(--muted)}
+  .summary span:last-child{font-weight:500}
+
+  /* nav buttons */
+  .modal-foot{display:flex;justify-content:space-between;gap:12px;padding:0 28px 28px}
+  .link-back{background:none;border:none;color:var(--muted);cursor:pointer;font-family:var(--sans);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+  .link-back:hover{color:var(--ink)}
+  .link-back:disabled{opacity:0;pointer-events:none}
+
+  /* confirmation */
+  .confirm{text-align:center;padding:20px 0}
+  .confirm .check{width:80px;height:80px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 22px}
+  .confirm h3{font-size:34px;margin-bottom:10px}
+  .confirm p{color:var(--muted);max-width:420px;margin:0 auto 24px}
+  /* collapsible deep content */
+  details.collapse>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;border-top:1px solid var(--ink);padding-top:22px}
+  details.collapse>summary::-webkit-details-marker{display:none}
+  details.collapse>summary .eyebrow{display:inline}
+  details.collapse>summary .col-title{font-family:var(--serif);font-size:clamp(20px,2.4vw,30px);font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+  details.collapse>summary .col-ic{margin-left:auto;color:var(--accent);font-size:26px;font-weight:400;transition:transform .25s}
+  details.collapse[open]>summary .col-ic{transform:rotate(45deg)}
+  details.collapse>summary:hover .col-title{color:var(--accent-dark)}
+  details.collapse .ff-grid,details.collapse .reasons-grid{margin-top:26px}
+</style>
+</head>
+<body>
+
+<div class="demo-flag">Redesign-Skizze · Demo</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">Maria Alina<span>Photography · Bern</span></a>
+    <nav class="nav-links">
+      <a href="#paare">Für Paare</a>
+      <a href="#frauen">Für Frauen</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">Über mich</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn small" onclick="openBooking()">Termin buchen</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<a id="top"></a>
+<section class="hero" id="heroSec">
+  <div class="hero-bg" id="heroBg">
+    <div class="hero-slide active" style="background-image:url('https://maria-alina-photography.ch/wp-content/uploads/2025/12/2025-0920_Wedding_Chantal-und-Marc-70-scaled.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('https://maria-alina-photography.ch/wp-content/uploads/2025/12/2025-0823_Wedding_Lia-und-Christof-130-scaled.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('https://maria-alina-photography.ch/wp-content/uploads/2025/12/2025-0920_Wedding_Chantal-und-Marc-90-scaled.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('https://maria-alina-photography.ch/wp-content/uploads/2025/12/2025-0823_Wedding_Lia-und-Christof-144-scaled.jpg')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="wrap hero-copy">
+    <span class="eyebrow">Hochzeitsfotografin Bern · Schweiz</span>
+    <h1 class="serif-xl">Berührende<br>Hochzeits&shy;reportagen</h1>
+    <div class="sub">Momente mit dem Herzen fühlen.</div>
+    <p>Echte, kreative und authentische Bilder eures grossen Tages – im Kanton Bern und in der ganzen Schweiz.</p>
+    <div class="hero-actions">
+      <button class="btn" onclick="openBooking()">Termin buchen</button>
+      <a href="#portfolio" class="btn ghost">Zum Portfolio</a>
+    </div>
+    <a href="#rundflug" class="hero-premium">✦ Premium-Erlebnis: Shooting mit Rundflug →</a>
+    <p class="scarcity">Limitierte Anzahl Hochzeiten pro Jahr · früh anfragen lohnt sich.</p>
+  </div>
+  <div class="hero-scroll">↓ Scroll</div>
+</section>
+
+<!-- GALLERY / PORTFOLIO -->
+<section class="wrap" id="portfolio">
+  <div class="section-head">
+    <span class="eyebrow">Gefühlvolle Bilder</span>
+    <h2 class="serif-l">Eure Liebesgeschichte – in meinen Reportagen festgehalten</h2>
+    <p class="lead">Ich brenne für die Hochzeitsfotografie und es ist für mich eine Herzensangelegenheit, eure Liebesgeschichte in Bildern festzuhalten.</p>
+  </div>
+  <div class="gallery">
+    <a href="#"><img data-src="https://maria-alina-photography.ch/wp-content/uploads/2025/12/2025-0920_Wedding_Chantal-und-Marc-63-681x1024.jpg" alt="Herbsthochzeit Emmental"></a>
+    <a href="#"><img data-src="https://maria-alina-photography.ch/wp-content/uploads/2025/07/Manuela-und-Roman-06.06-186-681x1024.jpg" alt="Schlosshochzeit Manuela und Roman"></a>
+    <a href="#"><img data-src="https://maria-alina-photography.ch/wp-content/uploads/2025/10/2025-0823-Lia-und-Chrigu-6-681x1024.jpg" alt="Sommerhochzeit Erlach"></a>
+  </div>
+  <div class="portfolio-cta">
+    <span class="btn ghost" role="button" aria-disabled="true">Portfolio ansehen →</span>
+    <p class="cta-note">Vorschau · dieser Button würde später zur vollständigen Portfolio-Seite führen.</p>
+  </div>
+</section>
+
+<!-- FÜR PAARE -->
+<section class="paare" id="paare">
+  <div class="wrap">
+    <div class="boudoir-grid">
+      <div class="boudoir-imgs">
+        <img data-src="https://maria-alina-photography.ch/wp-content/uploads/2025/07/Coaching-Martina-16.06-54-683x1024.jpg" alt="Paarshooting">
+        <img data-src="https://maria-alina-photography.ch/wp-content/uploads/2025/06/Couple-Samantha-und-Mirco-26.04-125-681x1024.jpg" alt="Paarshooting Sonnenuntergang">
+      </div>
+      <div class="boudoir-copy">
+        <span class="eyebrow">Für Paare</span>
+        <h2 class="serif-l">Paar-Session als Genusszeit</h2>
+        <p>Die Paarfotografie ist mehr als nur Fotos – sie ist Quality Time, bei der ihr gemeinsam Momente geniesst und euch aufeinander konzentriert. Bei jedem Shooting halte ich eine kleine Überraschung bereit, die das Erlebnis unvergesslich macht.</p>
+        <p>Als naturverbundene Person liebe ich es, euch draussen authentisch und ungezwungen festzuhalten. Für eine geschützte Atmosphäre oder bei schlechtem Wetter gibt es auch Indoor-Shootings – professionell ausgestattet für beeindruckende Bilder bei jedem Wetter. Gemeinsam finden wir den perfekten Rahmen für eure Persönlichkeit.</p>
+        <button class="btn small" onclick="openBooking('Couple Love-Story')">Paar-Termin buchen</button>
+      </div>
+    </div>
+
+    <div class="boudoir-exp reveal">
+      <h3 class="serif-m">Mini-Shooting für Paare – eure Geschichte in Bildern</h3>
+      <p>Zwei Herzen, eine Aufnahme: Ob im Freien an eurer Lieblingsstelle, beim Sonnenuntergang, als urbane City-Love-Story oder als feine Schwarz-Weiss-Reportage – ich fokussiere die kleinen Details, die eure Nähe sichtbar machen, und finde das passende Setting für euch.</p>
+    </div>
+
+    <div class="testi reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>„Du bist eine so sympathische, ruhige und verständnisvolle Fotografin mit einer sehr angenehmen Art; man fühlt sich sofort wohl bei dir vor der Linse. Mit Maria hatte ich mein erstes Fotoshooting und war zuvor etwas unsicher – dank ihrer herzlichen Art konnte ich die Unsicherheit aber schnell loslassen. Ausserdem hat sie super Inputs gegeben. Die Fotos waren sehr schnell nachbearbeitet, ich habe sie bereits nach weniger als einer Woche erhalten. Mit dem Endergebnis bin ich sehr glücklich und würde sie definitiv allen weiterempfehlen!"</blockquote>
+      <div class="who">— Kundin · erstes Paar- &amp; Portraitshooting</div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES / BLOG -->
+<section class="wrap stories" id="stories">
+  <div class="section-head">
+    <span class="eyebrow">Geschichten</span>
+    <h2 class="serif-l">Echte Hochzeiten, echte Emotionen</h2>
+    <p class="lead">Ein Blick in einige meiner Reportagen – jede Liebesgeschichte erzählt für sich.</p>
+  </div>
+  <div class="stories-grid">
+    <div class="story reveal">
+      <img data-src="https://maria-alina-photography.ch/wp-content/uploads/2025/12/2025-0920_Wedding_Chantal-und-Marc-63-681x1024.jpg" alt="Herbsthochzeit Emmental">
+      <div class="st-cap"><div class="st-k">Herbsthochzeit · Emmental</div><div class="st-t">Chantal &amp; Marc</div></div>
+    </div>
+    <div class="story reveal">
+      <img data-src="https://maria-alina-photography.ch/wp-content/uploads/2025/07/Manuela-und-Roman-06.06-186-681x1024.jpg" alt="Schlosshochzeit Manuela und Roman">
+      <div class="st-cap"><div class="st-k">Schlosshochzeit</div><div class="st-t">Manuela &amp; Roman</div></div>
+    </div>
+    <div class="story reveal">
+      <img data-src="https://maria-alina-photography.ch/wp-content/uploads/2025/10/2025-0823-Lia-und-Chrigu-6-681x1024.jpg" alt="Sommerhochzeit Erlach">
+      <div class="st-cap"><div class="st-k">Sommerhochzeit · Erlach</div><div class="st-t">Lia &amp; Christof</div></div>
+    </div>
+  </div>
+  <p class="cta-note">Vorschau · die Beiträge würden zu den vollständigen Reportagen im Blog führen.</p>
+</section>
+
+<!-- OFFERS -->
+<section class="offers">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Meine Angebote</span>
+      <h2 class="serif-l">Hochzeitsreportagen und Fotoshootings</h2>
+      <p class="lead">Wählt euer Angebot und bucht direkt einen Termin – ich melde mich mit allen Details bei euch.</p>
+    </div>
+    <div class="offer-list" id="offerGrid"></div>
+  </div>
+</section>
+
+<!-- EXTRAS + RUNDFLUG -->
+<section class="extras" id="extras">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Extras &amp; Add-ons</span>
+      <h2 class="serif-l">Das gibt es obendrauf</h2>
+    </div>
+    <div class="extras-grid">
+      <div class="extra reveal"><span class="ex-ic">✦</span><div><h4>Hochzeitsalben</h4><p>Hochwertige Alben in verschiedenen Grössen als bleibende Erinnerung – Musteralben zeige ich dir gerne beim Kennenlernen.</p></div></div>
+      <div class="extra reveal"><span class="ex-ic">✦</span><div><h4>Drohnen-Videosequenzen</h4><p>Klassische Videografie biete ich nicht an – aber kurze Videosequenzen aus Drohnenaufnahmen lassen sich im Paket dazubuchen.</p></div></div>
+      <div class="extra reveal"><span class="ex-ic">✦</span><div><h4>Engagement-Shooting vorab</h4><p>Verlobungsbilder, ideal für die Hochzeitseinladungen – und ihr werdet vor dem grossen Tag mit der Kamera vertraut.</p></div></div>
+      <div class="extra reveal"><span class="ex-ic">✦</span><div><h4>Styling zubuchbar</h4><p>Beim Boudoir- oder Frauenshooting hebt ein vorheriges Styling den Moment noch einmal auf ein neues Level.</p></div></div>
+      <div class="extra reveal"><span class="ex-ic">✦</span><div><h4>Persönliche Online-Galerie</h4><p>Eure Bilder kommen ca. 6 Wochen nach der Hochzeit in einer persönlichen Galerie – teilbar mit euren Gästen.</p></div></div>
+      <div class="extra reveal"><span class="ex-ic">✦</span><div><h4>Partner: Hostettler Brautmode</h4><p>Für euren Auftritt arbeite ich mit Hostettler Brautmode in Riggisberg zusammen.</p></div></div>
+    </div>
+
+    <div class="premium reveal" id="rundflug">
+      <div class="premium-bg" style="background-image:url('https://maria-alina-photography.ch/wp-content/uploads/2025/12/2025-0920_Wedding_Chantal-und-Marc-90-scaled.jpg')"></div>
+      <div class="premium-inner">
+        <span class="eyebrow">Premium-Erlebnis · limitiert</span>
+        <h3>Shooting mit Rundflug</h3>
+        <p>Ein ausgedehntes Fotoshooting – inklusive Getränke und Snacks – plus ein einstündiger Rundflug. Perfekt als Engagement-Shooting, Überraschungsgeschenk, für Flugbegeisterte oder einen (geheimen) Heiratsantrag.</p>
+        <button class="btn" onclick="openBooking()">Jetzt anfragen</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOUDOIR / FÜR FRAUEN -->
+<section class="boudoir" id="frauen">
+  <div class="wrap">
+    <div class="boudoir-grid">
+      <div class="boudoir-imgs">
+        <img data-src="https://maria-alina-photography.ch/wp-content/uploads/2025/10/2025-0904_Boudoir_Samantha-A-26-681x1024.jpg" alt="Boudoirfotografie">
+        <img data-src="https://maria-alina-photography.ch/wp-content/uploads/2025/11/Asal-Zahery-16-681x1024.jpg" alt="Frauenportrait">
+      </div>
+      <div class="boudoir-copy">
+        <span class="eyebrow">Für Frauen · Boudoir</span>
+        <h2 class="serif-l">Boudoir ist ein Liebesbrief an dich selbst</h2>
+        <p>Boudoirfotografie ist mehr als Bilder – sie ist eine sanfte, ehrliche Anerkennung deiner Stärke, Sinnlichkeit und Einzigartigkeit. Jede Pose, jedes Licht, jeder Augenblick wird behutsam gewählt, damit du dich sicher, gesehen und respektiert fühlst.</p>
+        <p>Es geht nicht um Perfektion, sondern um Mut – den Mut, dich so zu zeigen, wie du bist. Diese Bilder sind nicht nur Kunstwerke, sondern eine kostbare Erinnerung an einen besonderen Moment in deinem Leben.</p>
+        <button class="btn small" onclick="openBooking('Boudoir-Shooting')">Boudoir-Termin buchen</button>
+      </div>
+    </div>
+
+    <div class="boudoir-exp reveal">
+      <h3 class="serif-m">So fühlt sich dein Shooting an</h3>
+      <p>Hier kannst du abschalten und geniessen, denn es geht nur um dich und dein Wohlbefinden. Ich leite dich entspannt und mit viel Gefühl durch das Shooting und helfe dir beim Posing – und du entscheidest, wie viel Haut du zeigen möchtest. Ob im Studio oder an einem ruhigen, idyllischen Platz in der Natur: von dir gewählte Musik, ein feiner Duft sowie Snacks und Getränke sorgen für eine genussvolle Zeit. Ein vorheriges Styling ist zubuchbar und hebt den Moment auf ein neues Level.</p>
+    </div>
+
+    <details class="collapse reasons reveal">
+      <summary><span class="eyebrow">10 Gründe</span><span class="col-title">Warum ein Boudoir-Shooting?</span><span class="col-ic">+</span></summary>
+      <div class="reasons-grid">
+        <div class="reason reveal"><span class="r-num">01</span><div><h4>Selbstvertrauen stärken</h4><p>Boudoir regt dich an, deinen Körper liebevoll zu betrachten und all deine wunderbaren Merkmale wertzuschätzen, statt sie zu beurteilen.</p></div></div>
+        <div class="reason reveal"><span class="r-num">02</span><div><h4>Sich feminin fühlen</h4><p>Die Bilder zeigen dich in deiner ganzen Schönheit als Frau – so wunderbar, wie es nur ein Boudoir-Shooting kann.</p></div></div>
+        <div class="reason reveal"><span class="r-num">03</span><div><h4>Sich etwas Besonderes gönnen</h4><p>Boudoir ist kein alltägliches Erlebnis – es bietet Exklusivität und Einzigartigkeit, und du entdeckst neue Facetten an dir.</p></div></div>
+        <div class="reason reveal"><span class="r-num">04</span><div><h4>Ruhige, respektvolle Atmosphäre</h4><p>Dass es ruhig und entspannt ist und du respektvoll behandelt wirst, ist bei mir selbstverständlich – ein Rahmen, in dem du dich wohlfühlst.</p></div></div>
+        <div class="reason reveal"><span class="r-num">05</span><div><h4>Einen Meilenstein feiern</h4><p>Ein neuer Lebensabschnitt, ein persönlicher Erfolg, eine Schwangerschaft – schöne Ereignisse, die man wundervoll in Bildern festhält.</p></div></div>
+        <div class="reason reveal"><span class="r-num">06</span><div><h4>Verwöhnmomente &amp; Entschleunigung</h4><p>Nimm dir Zeit nur für dich und schalte alles andere aus. Ein zubuchbares Styling hebt diesen Moment auf ein neues Level.</p></div></div>
+        <div class="reason reveal"><span class="r-num">07</span><div><h4>Eine Auszeit vom Alltag</h4><p>Gemütliches Ambiente, weiches Licht, ein feiner Duft, stimmungsvolle Musik und ein Getränk in der Hand – einfach abschalten.</p></div></div>
+        <div class="reason reveal"><span class="r-num">08</span><div><h4>Sinnliche, ästhetische Fotografie</h4><p>Boudoir bedeutet nicht einfach nackte Haut, sondern eine sinnliche, intime Stimmung, die deine Persönlichkeit und dein Frau-Sein zeigt.</p></div></div>
+        <div class="reason reveal"><span class="r-num">09</span><div><h4>Individuelles Konzept</h4><p>Beim Look bestimmst du mit – dunkler, gedämpfter Stil oder helleres Licht. Mein geschultes Auge berät dich bei Farben und Lichtstimmung.</p></div></div>
+        <div class="reason reveal"><span class="r-num">10</span><div><h4>Ein persönliches Geschenk</h4><p>Boudoir-Bilder als sehr persönliche Überraschung für den Partner – ob als Album, Leporello oder hinter dem Passepartout.</p></div></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <img data-src="https://maria-alina-photography.ch/wp-content/uploads/2025/03/Maria-20-683x1024.jpg" alt="Hochzeitsfotografin Maria Alina Bähler">
+      <div class="about-copy">
+        <span class="eyebrow">Die Fotografin</span>
+        <h2 class="serif-l">Hey, ich bin Maria Alina – Hochzeitsfotografin aus Köniz bei Bern</h2>
+        <p>Ich kann es kaum erwarten, eure Emotionen festzuhalten – denn ich brenne für die Fotografie! Als passionierte Hochzeitsfotografin aus Bern begeistert es mich, neue Menschen und ihre einzigartigen Liebesgeschichten kennenzulernen. Jede Lovestory ist etwas Besonderes und verdient es, festgehalten zu werden.</p>
+        <p>Als eure sehr empathische, offene und herzliche Fotografin begleite ich euch nicht nur am Hochzeitstag, sondern stehe euch auch vor und während der Feier beratend zur Seite. Traureden rühren mich meist selbst sofort zu Tränen – die tiefe Verbundenheit zweier Menschen ist für mich das grösste Geschenk.</p>
+        <button class="btn ghost small" onclick="bookConsult()">Kostenloses Kennenlerngespräch →</button>
+      </div>
+    </div>
+
+    <div class="values reveal">
+      <span class="eyebrow">Meine Werte</span>
+      <div class="values-list">
+        <span>Qualität</span><span>Einzigartigkeit</span><span>Passion</span><span>Feinfühligkeit</span><span>Herzlichkeit</span><span>Offenheit</span><span>Kreativität</span><span>Empathie</span><span>Ehrlichkeit</span><span>Respekt</span><span>Freiheit</span>
+      </div>
+    </div>
+
+    <div class="philosophy reveal">
+      <div class="phil"><span class="pn">01</span><h4>Zeitlose Erinnerungen</h4><p>Mein Ziel ist, dass ihr eure Bilder noch in vielen Jahren bewundert und euch an den emotionalen Momenten immer wieder erfreuen könnt.</p></div>
+      <div class="phil"><span class="pn">02</span><h4>Enger Kontakt zu euch</h4><p>Ich bin nicht nur am grossen Tag für euch da, sondern auch eure Beraterin – vor, während und nach der Hochzeit bei allen Fragen.</p></div>
+      <div class="phil"><span class="pn">03</span><h4>Gefühlvolle Begleitung</h4><p>Als empathische Persönlichkeit schätze ich Menschen und Situationen gut ein und gehe ruhig und einfühlsam an meine Arbeit – auch bei der Bearbeitung.</p></div>
+    </div>
+
+    <details class="collapse funfacts reveal">
+      <summary><span class="eyebrow">Ein paar Dinge über mich</span><span class="col-ic">+</span></summary>
+      <div class="ff-grid">
+        <div class="ff"><div class="ff-l">Hobby</div><div class="ff-v">Joggen, Wandern &amp; Paartanz</div></div>
+        <div class="ff"><div class="ff-l">Verstecktes Talent</div><div class="ff-v">Hairstyling</div></div>
+        <div class="ff"><div class="ff-l">Traumreiseziel</div><div class="ff-v">Madagaskar</div></div>
+        <div class="ff"><div class="ff-l">Lieblingsgetränk</div><div class="ff-v">Sencha-Tee</div></div>
+        <div class="ff"><div class="ff-l">Etwas Unerwartetes</div><div class="ff-v">Ich liebe Adrenalin pur!</div></div>
+        <div class="ff"><div class="ff-l">Grösste Schwäche</div><div class="ff-v">Pancakes &amp; scharfes Thai-Curry</div></div>
+        <div class="ff"><div class="ff-l">Oft anzutreffen</div><div class="ff-v">An Seen, in den Bergen &amp; in der Luft</div></div>
+        <div class="ff"><div class="ff-l">Spezielles</div><div class="ff-v">Detailmensch mit Herz &amp; Katzenliebhaberin</div></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="wrap reviews" id="reviews">
+  <div class="section-head">
+    <span class="eyebrow">Stimmen</span>
+    <h2 class="serif-l">Was Kundinnen über die Zusammenarbeit sagen</h2>
+  </div>
+
+  <div class="review-grid">
+    <div class="review-card reveal">
+      <div class="rc-top"><span class="g">G</span><div><div class="rc-name">Echte Google-Rezension</div><div class="stars sm">★★★★★</div></div></div>
+      <p class="rc-text">Platzhalter – hier wird eine echte Google-Rezension von Maria eingefügt.</p>
+      <span class="rc-tag">Platzhalter</span>
+    </div>
+    <div class="review-card reveal">
+      <div class="rc-top"><span class="g">G</span><div><div class="rc-name">Echte Google-Rezension</div><div class="stars sm">★★★★★</div></div></div>
+      <p class="rc-text">Platzhalter – hier wird eine echte Google-Rezension von Maria eingefügt.</p>
+      <span class="rc-tag">Platzhalter</span>
+    </div>
+    <div class="review-card reveal">
+      <div class="rc-top"><span class="g">G</span><div><div class="rc-name">Echte Google-Rezension</div><div class="stars sm">★★★★★</div></div></div>
+      <p class="rc-text">Platzhalter – hier wird eine echte Google-Rezension von Maria eingefügt.</p>
+      <span class="rc-tag">Platzhalter</span>
+    </div>
+  </div>
+  <p class="cta-note">Hinweis · die drei Karten sind Platzhalter. Sobald Marias echte Google-Rezensionen vorliegen, werden sie hier eingesetzt.</p>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Häufige Fragen</span>
+      <h2 class="serif-l">Gut zu wissen</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary>Wann ist der richtige Zeitpunkt, mich zu buchen?<span class="fi-icon">+</span></summary>
+        <div class="faq-a">Jetzt! Wenn euch meine Bildsprache anspricht und ihr eine gewisse Sympathie verspürt, solltet ihr mich anfragen. Ich lege Wert auf Qualität und Einzigartigkeit und nehme eine limitierte Anzahl Hochzeiten pro Jahr an – früh anfragen lohnt sich also.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Was passiert nach eurer Anfrage?<span class="fi-icon">+</span></summary>
+        <div class="faq-a">Kurz nach Eingang melde ich mich persönlich bei euch und teile mit, ob euer Hochzeitsdatum noch verfügbar ist. Nach ein paar ersten Fragen erstelle ich euer individuelles Angebot, das ich euch gerne persönlich vorstelle.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Wie läuft das Kennenlernen ab?<span class="fi-icon">+</span></summary>
+        <div class="faq-a">Da es mir um Vertrauen und Wertschätzung geht, ist keine Buchung ohne persönliches Kennenlernen möglich. Gerne lade ich euch ins Fotoatelier oder in ein Café im Raum Bern ein – alternativ tauschen wir uns per Videocall aus. Unverbindlich und kostenlos.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Wann bekommen wir unsere Hochzeitsfotos?<span class="fi-icon">+</span></summary>
+        <div class="faq-a">Je nach Auslastung erhaltet ihr eure Bilder ca. 6 Wochen nach der Hochzeit in einer persönlichen Online-Galerie, die ihr auch mit euren Gästen teilen könnt.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Wie weit reist du für unsere Hochzeit?<span class="fi-icon">+</span></summary>
+        <div class="faq-a">Ich bin aus dem Raum Bern und oft im Kanton Bern unterwegs. Da ich gerne reise, komme ich aber auch an euren Wunschort innerhalb der ganzen Schweiz.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Was machen wir bei Regen am Hochzeitstag?<span class="fi-icon">+</span></summary>
+        <div class="faq-a">Keine Sorge – auch bei Regen entstehen schöne, romantische Bilder. Wichtig ist nur, dass ihr bei der Planung eine Schlechtwetter-Alternative einplant. Authentische Bilder garantiere ich euch bei jedem Wetter.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Können wir schon vor der Hochzeit ein Shooting buchen?<span class="fi-icon">+</span></summary>
+        <div class="faq-a">Gerne – ein Engagement-Shooting eignet sich super für die Hochzeitseinladungen und für ein vertieftes Kennenlernen. Ihr werdet mit der Kamera vertraut und fühlt euch am Hochzeitstag umso wohler.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Bietest du auch Hochzeitsalben an?<span class="fi-icon">+</span></summary>
+        <div class="faq-a">Ja. Ein hochwertiges Album ist eine wunderbare, wertvolle Erinnerung – ich gestalte grössere und kleinere Alben. Musteralben könnt ihr euch beim Kennenlernen anschauen.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Können wir auch ein Video buchen?<span class="fi-icon">+</span></summary>
+        <div class="faq-a">Klassische Videografie biete ich nicht an. Es gibt aber die Möglichkeit, kurze Videosequenzen aus Drohnenaufnahmen in eurem Paket dazuzubuchen.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Was kosten die Shootings?<span class="fi-icon">+</span></summary>
+        <div class="faq-a">Jedes Shooting ist individuell. Bei den Angeboten findest du Richtpreise zur Orientierung; das genaue, auf dich zugeschnittene Angebot erhältst du nach deiner Anfrage.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="wrap">
+    <h2 class="serif-l">Möchtet ihr eure Geschichte festhalten?</h2>
+    <p>Bucht jetzt euren Termin – Engagement, Hochzeit, Boudoir oder Familie. Ich freue mich auf euch.</p>
+    <button class="btn" onclick="openBooking()">Jetzt Termin buchen</button>
+    <div class="cta-alt"><span class="cta-alt-link" onclick="bookConsult()">Lieber erst kennenlernen? Kostenloses Gespräch →</span></div>
+    <p class="scarcity">Ich nehme nur eine limitierte Anzahl Hochzeiten pro Jahr an – früh anfragen lohnt sich.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo-f">Maria Alina Photography</div>
+        <p>Hochzeits- und Frauenfotografin aus Bern.<br>Köniz bei Bern · Kanton Bern &amp; ganze Schweiz.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/lovestories.by.mariaalina/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/maria.bahler" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.linkedin.com/company/maria-alina-photography/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div>
+        <h4>Angebote</h4>
+        <ul>
+          <li><a href="#paare">Für Paare</a></li>
+          <li><a href="#frauen">Für Frauen &amp; Boudoir</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">Über mich</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Termin</h4>
+        <ul>
+          <li><a href="#" onclick="openBooking();return false;">Termin buchen</a></li>
+          <li><a href="#">Datenschutz</a></li>
+          <li><a href="#">Impressum</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2024 Maria Alina Photography. All Rights Reserved.</span>
+      <span>Redesign-Skizze – unverbindliche Konzeptdarstellung</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== BOOKING OVERLAY ===== -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeBooking()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-top">
+      <div class="t">Termin buchen</div>
+      <button class="modal-close" onclick="closeBooking()" aria-label="Schliessen">&times;</button>
+    </div>
+    <div class="steps">
+      <div class="s" data-step="1"></div>
+      <div class="s" data-step="2"></div>
+      <div class="s" data-step="3"></div>
+      <div class="s" data-step="4"></div>
+    </div>
+    <div class="step-label" id="stepLabel">Schritt 1 von 4 · Angebot</div>
+
+    <div class="modal-body">
+      <!-- STEP 1: OFFER -->
+      <div class="panel active" data-panel="1">
+        <h3>Welches Angebot darf es sein?</h3>
+        <p class="hint">Richtpreise als Orientierung – das genaue Angebot erhältst du nach deiner Anfrage. Unsicher? Starte mit einem kostenlosen Kennenlerngespräch.</p>
+        <div class="choose" id="chooseOffers"></div>
+      </div>
+
+      <!-- STEP 2: DATE -->
+      <div class="panel" data-panel="2">
+        <h3>Wunschdatum wählen</h3>
+        <p class="hint">Wähle einen Tag für deinen Termin.</p>
+        <div class="cal-head">
+          <button onclick="changeMonth(-1)" aria-label="Vorheriger Monat">‹</button>
+          <div class="mon" id="calMon"></div>
+          <button onclick="changeMonth(1)" aria-label="Nächster Monat">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <!-- STEP 3: TIME -->
+      <div class="panel" data-panel="3">
+        <h3>Uhrzeit wählen</h3>
+        <p class="hint" id="timeHint">Verfügbare Zeitfenster.</p>
+        <div class="times" id="timeGrid"></div>
+      </div>
+
+      <!-- STEP 4: DETAILS -->
+      <div class="panel" data-panel="4">
+        <h3>Deine Kontaktdaten</h3>
+        <p class="hint">Damit ich dir den Termin bestätigen kann.</p>
+        <div class="summary" id="formSummary"></div>
+        <div id="offerFields"></div>
+        <div class="field"><label>Name *</label><input id="fName" type="text" placeholder="Vor- und Nachname"></div>
+        <div class="field"><label>E-Mail *</label><input id="fEmail" type="email" placeholder="name@beispiel.ch"></div>
+        <div class="field"><label>Telefon</label><input id="fPhone" type="tel" placeholder="+41 ..."></div>
+        <div class="field"><label>Nachricht (optional)</label><textarea id="fMsg" rows="3" placeholder="Erzähl mir kurz von deinem Anlass..."></textarea></div>
+      </div>
+
+      <!-- STEP 5: CONFIRM -->
+      <div class="panel" data-panel="5">
+        <div class="confirm">
+          <div class="check">✓</div>
+          <h3 id="confirmTitle">Termin gebucht!</h3>
+          <p id="confirmText">Vielen Dank – dein Termin ist reserviert. Du erhältst in Kürze eine Bestätigung per E-Mail.</p>
+          <div class="summary" id="confirmSummary" style="text-align:left;max-width:420px;margin:0 auto 24px"></div>
+          <button class="btn" onclick="closeBooking()">Schliessen</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-foot" id="modalFoot">
+      <button class="link-back" id="backBtn" onclick="prevStep()">‹ Zurück</button>
+      <button class="btn" id="nextBtn" onclick="nextStep()">Weiter</button>
+    </div>
+  </div>
+</div>
+
+<!-- floating offer hover preview -->
+<div class="offer-preview" id="offerPreview"><img id="offerPreviewImg" alt=""></div>
+
+<script>
+/* ---------- image loading with placeholder fallback ---------- */
+function placeholder(el){
+  var w=el.getAttribute('width')||600, h=420;
+  var label=(el.alt||'Foto').replace(/&/g,'and');
+  el.removeAttribute('src');
+  el.style.background='linear-gradient(135deg,#efe6d9,#e0d3c2)';
+  el.style.minHeight='240px';
+  el.style.display='flex';
+  el.insertAdjacentHTML('afterend','');
+  var svg='data:image/svg+xml;utf8,'+encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="100%" height="100%" fill="#e6dac9"/><text x="50%" y="50%" font-family="Georgia" font-size="26" fill="#a8836a" text-anchor="middle" dominant-baseline="middle">'+label+'</text></svg>');
+  el.src=svg;
+}
+document.querySelectorAll('img[data-src]').forEach(function(img){
+  img.onerror=function(){img.onerror=null;placeholder(img);};
+  img.src=img.getAttribute('data-src');
+});
+
+/* ---------- offers data (from original site) ----------
+   NOTE: "ab CHF"-Werte sind PLATZHALTER (Beispielpreise) und müssen
+   durch Marias echte Richtpreise ersetzt werden. */
+var U='https://maria-alina-photography.ch/wp-content/uploads/';
+var OFFERS=[
+  {name:'Engagement-Shooting',cat:'Für Paare',price:'ab CHF XXX',img:U+'2025/06/Couple-Samantha-und-Mirco-26.04-125-681x1024.jpg'},
+  {name:'Ziviltrauung',cat:'Hochzeit',price:'ab CHF XXX',img:U+'2025/07/Manuela-und-Roman-06.06-186-681x1024.jpg'},
+  {name:'Hochzeitsreportage',cat:'Hochzeit',price:'ab CHF XXX',img:U+'2025/12/2025-0920_Wedding_Chantal-und-Marc-63-681x1024.jpg'},
+  {name:'After-Wedding Shooting',cat:'Hochzeit',price:'ab CHF XXX',img:U+'2025/10/2025-0823-Lia-und-Chrigu-6-681x1024.jpg'},
+  {name:'Couple Love-Story',cat:'Für Paare',price:'ab CHF XXX',img:U+'2025/07/Coaching-Martina-16.06-54-683x1024.jpg'},
+  {name:'Boudoir-Shooting',cat:'Für Frauen',price:'ab CHF XXX',img:U+'2025/10/2025-0904_Boudoir_Samantha-A-26-681x1024.jpg'},
+  {name:'Schwangerschaftsshooting',cat:'Für Frauen',price:'ab CHF XXX',img:U+'2025/11/Asal-Zahery-16-681x1024.jpg'},
+  {name:'Family-Portraits',cat:'Familie',price:'ab CHF XXX',img:U+'2025/03/DSC_1062-1024x1024.jpg'},
+  {name:'Single Portrait Studio / Outdoor',cat:'Portrait',price:'ab CHF XXX',img:U+'2025/03/Coaching-Martina-16.06-38-quadratisch-1024x1024.jpg'}
+];
+/* free intro call — special option, not part of the paid list */
+var CONSULT={name:'Kostenloses Kennenlerngespräch',cat:'Unverbindlich · ca. 20 Min · Telefon oder Video',price:'Kostenlos',img:U+'2025/03/Maria-20-683x1024.jpg',free:true};
+
+/* render offers as a numbered index list */
+var og=document.getElementById('offerGrid');
+OFFERS.forEach(function(o,i){
+  var n=('0'+(i+1)).slice(-2);
+  og.insertAdjacentHTML('beforeend',
+    '<div class="offer-row reveal" data-img="'+o.img+'" onclick="openBooking(\''+o.name.replace(/'/g,"\\'")+'\')">'+
+    '<img class="o-thumb" src="'+o.img+'" alt="" onerror="this.style.visibility=\'hidden\'">'+
+    '<span class="o-num">'+n+'</span>'+
+    '<div><div class="o-name">'+o.name+'</div><div class="o-cat">'+o.cat+'</div></div>'+
+    '<span class="o-price">'+o.price+'</span>'+
+    '<span class="o-arrow">→</span></div>');
+});
+
+/* floating hover preview for the offer list */
+(function(){
+  var prev=document.getElementById('offerPreview'), pimg=document.getElementById('offerPreviewImg');
+  var rows=document.querySelectorAll('.offer-row');
+  function move(e){prev.style.left=e.clientX+'px';prev.style.top=e.clientY+'px';}
+  rows.forEach(function(row){
+    row.addEventListener('mouseenter',function(){
+      var src=row.getAttribute('data-img');
+      pimg.src=src; prev.classList.add('show');
+    });
+    row.addEventListener('mousemove',move);
+    row.addEventListener('mouseleave',function(){prev.classList.remove('show');});
+  });
+})();
+
+
+/* render offer chooser in modal — consult option first, then paid offers */
+var co=document.getElementById('chooseOffers');
+co.insertAdjacentHTML('beforeend',
+  '<div class="opt consult" data-offer="consult" onclick="selectOffer(\'consult\')">'+
+  '<small>★ Empfohlen für den Einstieg</small><span class="on">'+CONSULT.name+'</span>'+
+  '<span class="op">'+CONSULT.price+' · '+CONSULT.cat+'</span></div>');
+OFFERS.forEach(function(o,i){
+  co.insertAdjacentHTML('beforeend',
+    '<div class="opt" data-offer="'+i+'" onclick="selectOffer('+i+')">'+
+    '<small>'+o.cat+'</small><span class="on">'+o.name+'</span>'+
+    '<span class="op">'+o.price+'</span></div>');
+});
+
+/* ---------- booking state ---------- */
+var step=1, sel={offer:null,date:null,time:null};
+var TIMES=['09:00','10:30','13:00','14:30','16:00','17:30'];
+var MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+var DOW=['Mo','Di','Mi','Do','Fr','Sa','So'];
+var viewY, viewM, today=new Date(); today.setHours(0,0,0,0);
+
+function openBooking(preset){
+  step=1; sel={offer:null,date:null,time:null};
+  if(preset==='__consult__'){
+    selectOffer('consult',true);
+  } else if(preset!==undefined && typeof preset==='string'){
+    var idx=OFFERS.findIndex(function(o){return o.name===preset;});
+    if(idx>=0) selectOffer(idx,true);
+  }
+  viewY=today.getFullYear(); viewM=today.getMonth();
+  renderCal();
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  go(sel.offer?2:1);   // preselected offer -> jump straight to date
+}
+function bookConsult(){ openBooking('__consult__'); }
+
+function closeBooking(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+  go(1);
+  document.querySelectorAll('#chooseOffers .opt').forEach(function(e){e.classList.remove('sel');});
+}
+
+function selectOffer(i,silent){
+  var key;
+  if(i==='consult'){ sel.offer=CONSULT; key='consult'; }
+  else { sel.offer=OFFERS[i]; key=String(i); }
+  document.querySelectorAll('#chooseOffers .opt').forEach(function(e){e.classList.toggle('sel',e.dataset.offer===key);});
+  if(!silent){ setTimeout(function(){ if(step===1) go(2); },140); }
+}
+
+/* calendar */
+function changeMonth(d){
+  viewM+=d;
+  if(viewM<0){viewM=11;viewY--;}
+  if(viewM>11){viewM=0;viewY++;}
+  renderCal();
+}
+function renderCal(){
+  document.getElementById('calMon').textContent=MONTHS[viewM]+' '+viewY;
+  var first=new Date(viewY,viewM,1);
+  var startDow=(first.getDay()+6)%7; // Mon=0
+  var days=new Date(viewY,viewM+1,0).getDate();
+  var html='';
+  DOW.forEach(function(d){html+='<div class="dow">'+d+'</div>';});
+  for(var e=0;e<startDow;e++) html+='<div class="empty"></div>';
+  for(var d=1;d<=days;d++){
+    var date=new Date(viewY,viewM,d);
+    var off=date<today || date.getDay()===0; // past or Sunday off
+    var seld=sel.date && sel.date.getTime()===date.getTime();
+    html+='<div class="day'+(off?' off':'')+(seld?' sel':'')+'" '+
+      (off?'':'onclick="pickDate('+viewY+','+viewM+','+d+')"')+'>'+d+'</div>';
+  }
+  document.getElementById('calGrid').innerHTML=html;
+}
+function pickDate(y,m,d){
+  sel.date=new Date(y,m,d); sel.time=null;
+  renderCal();
+  setTimeout(function(){ if(step===2) go(3); },150);
+}
+function fmtDate(dt){
+  return DOW[(dt.getDay()+6)%7]+', '+dt.getDate()+'. '+MONTHS[dt.getMonth()]+' '+dt.getFullYear();
+}
+
+/* times */
+function renderTimes(){
+  var tg=document.getElementById('timeGrid'); tg.innerHTML='';
+  document.getElementById('timeHint').textContent= sel.date? 'Verfügbare Zeitfenster am '+fmtDate(sel.date)+'.' : 'Bitte zuerst ein Datum wählen.';
+  TIMES.forEach(function(t){
+    tg.insertAdjacentHTML('beforeend','<button class="'+(sel.time===t?'sel':'')+'" onclick="pickTime(\''+t+'\')">'+t+'</button>');
+  });
+}
+function pickTime(t){ sel.time=t; renderTimes(); setTimeout(function(){ if(step===3) go(4); },150); }
+
+/* summaries */
+function fillSummary(id){
+  var el=document.getElementById(id);
+  el.innerHTML=
+    '<div><span>Angebot</span><span>'+(sel.offer?sel.offer.name:'–')+'</span></div>'+
+    '<div><span>Datum</span><span>'+(sel.date?fmtDate(sel.date):'–')+'</span></div>'+
+    '<div><span>Uhrzeit</span><span>'+(sel.time||'–')+'</span></div>';
+}
+
+/* offer-specific questions */
+function val(id){ var el=document.getElementById(id); return el?el.value.trim():''; }
+function pickPlace(btn){
+  btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b){b.classList.remove('sel');});
+  btn.classList.add('sel');
+}
+function renderOfferFields(){
+  var c=document.getElementById('offerFields');
+  var o=sel.offer;
+  var key=o?(o.free?'consult':o.name):'';
+  if(c.dataset.for===key) return;          // keep input unless offer changed
+  c.dataset.for=key; c.innerHTML='';
+  if(!o||o.free) return;
+  if(o.cat==='Hochzeit'){
+    c.innerHTML=
+      '<div class="field"><label>Hochzeitsdatum</label><input id="qWedDate" type="text" placeholder="z. B. 12.09.2026"></div>'+
+      '<div class="field"><label>Location / Ort der Hochzeit</label><input id="qLocation" type="text" placeholder="z. B. Schloss, Kirche, Stadt"></div>'+
+      '<div class="field"><label>Eure Wünsche &amp; Details</label><textarea id="qFree" rows="3" placeholder="Ablauf, Anzahl Gäste, besondere Wünsche..."></textarea></div>';
+  } else {
+    c.innerHTML=
+      '<div class="field"><label>Wo soll das Shooting stattfinden?</label>'+
+        '<div class="seg" id="qPlace">'+
+          '<button type="button" class="seg-btn" data-v="Studio" onclick="pickPlace(this)">Studio</button>'+
+          '<button type="button" class="seg-btn" data-v="Outdoor" onclick="pickPlace(this)">Outdoor</button>'+
+          '<button type="button" class="seg-btn" data-v="Noch unsicher" onclick="pickPlace(this)">Noch unsicher</button>'+
+        '</div></div>'+
+      '<div class="field"><label>Deine Wünsche &amp; Details</label><textarea id="qFree" rows="3" placeholder="Idee, Ort, Stil, Anlass..."></textarea></div>';
+  }
+}
+
+/* step engine */
+function go(n){
+  step=n;
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',+p.dataset.panel===n);});
+  document.querySelectorAll('.steps .s').forEach(function(s){
+    var k=+s.dataset.step;
+    s.classList.toggle('active',k===Math.min(n,4));
+    s.classList.toggle('done',k<n);
+  });
+  var labels={1:'Angebot',2:'Datum',3:'Uhrzeit',4:'Kontaktdaten'};
+  var foot=document.getElementById('modalFoot');
+  var next=document.getElementById('nextBtn');
+  var back=document.getElementById('backBtn');
+  if(n===5){ foot.style.display='none'; return; }
+  foot.style.display='flex';
+  document.getElementById('stepLabel').textContent='Schritt '+n+' von 4 · '+labels[n];
+  back.disabled=(n===1);
+  next.style.display=(n===4)?'inline-flex':'none';  // steps 1-3 auto-advance
+  next.textContent='Termin buchen';
+  if(n===2) renderCal();
+  if(n===3) renderTimes();
+  if(n===4){ fillSummary('formSummary'); renderOfferFields(); }
+}
+
+function nextStep(){
+  if(step===1){ if(!sel.offer){flash('Bitte wähle ein Angebot.');return;} }
+  if(step===2){ if(!sel.date){flash('Bitte wähle ein Datum.');return;} }
+  if(step===3){ if(!sel.time){flash('Bitte wähle eine Uhrzeit.');return;} }
+  if(step===4){
+    var ok=validateForm(); if(!ok) return;
+    fillSummary('confirmSummary');
+    var cs=document.getElementById('confirmSummary');
+    function addRow(l,v){ if(v) cs.insertAdjacentHTML('beforeend','<div><span>'+l+'</span><span>'+esc(v)+'</span></div>'); }
+    addRow('Name', document.getElementById('fName').value);
+    var of=sel.offer;
+    if(of && !of.free){
+      if(of.cat==='Hochzeit'){
+        addRow('Hochzeitsdatum', val('qWedDate'));
+        addRow('Location', val('qLocation'));
+      } else {
+        var pl=document.querySelector('#qPlace .seg-btn.sel');
+        addRow('Ort', pl?pl.dataset.v:'');
+      }
+      addRow('Notiz', val('qFree'));
+    }
+    var isC=sel.offer&&sel.offer.free;
+    document.getElementById('confirmTitle').textContent=isC?'Gespräch gebucht!':'Termin gebucht!';
+    document.getElementById('confirmText').textContent=isC
+      ?'Vielen Dank – ich freue mich auf unser unverbindliches Kennenlernen. Du erhältst in Kürze eine Bestätigung per E-Mail.'
+      :'Vielen Dank – dein Termin ist reserviert. Du erhältst in Kürze eine Bestätigung per E-Mail.';
+    go(5); return;
+  }
+  go(step+1);
+}
+function prevStep(){ if(step>1) go(step-1); }
+
+function validateForm(){
+  var name=document.getElementById('fName'), email=document.getElementById('fEmail');
+  var ok=true;
+  [name,email].forEach(function(f){f.parentElement.classList.remove('err');});
+  if(!name.value.trim()){name.parentElement.classList.add('err');ok=false;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)){email.parentElement.classList.add('err');ok=false;}
+  if(!ok) flash('Bitte Name und gültige E-Mail angeben.');
+  return ok;
+}
+
+function esc(s){return (s||'').replace(/[<>&]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;'}[c];});}
+
+var flashTimer;
+function flash(msg){
+  var lbl=document.getElementById('stepLabel');
+  lbl.dataset.orig=lbl.dataset.orig||lbl.textContent;
+  lbl.textContent=msg;
+  lbl.style.color='#c0654f';
+  clearTimeout(flashTimer);
+  flashTimer=setTimeout(function(){lbl.style.color='';go(step);},2000);
+}
+
+/* ---------- hero background slideshow ---------- */
+(function(){
+  var slides=document.querySelectorAll('#heroBg .hero-slide');
+  if(slides.length<2) return;
+  var i=0, timer=null;
+  function step(){
+    slides[i].classList.remove('active');
+    i=(i+1)%slides.length;
+    slides[i].classList.add('active');
+  }
+  function start(){ if(!timer) timer=setInterval(step,5000); }
+  function stop(){ clearInterval(timer); timer=null; }
+  document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
+  start();
+})();
+
+/* ---------- soft scroll reveal ---------- */
+(function(){
+  ['.section-head','.about-grid','.gallery a','.boudoir-grid','.portfolio-cta'].forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el){el.classList.add('reveal');});
+  });
+  var els=document.querySelectorAll('.reveal');
+  // gentle stagger within sibling groups
+  els.forEach(function(el){
+    var group=el.parentElement?el.parentElement.querySelectorAll(':scope > .reveal'):[];
+    var idx=Array.prototype.indexOf.call(group,el);
+    if(idx>0) el.style.transitionDelay=Math.min(idx*70,350)+'ms';
+  });
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBooking();});
+</script>
+</body>
+</html>
